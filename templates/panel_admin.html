@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Panel admin{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <h2>Panel de administrador</h2>
+
+  <div class="stats-grid">
+    <div class="stat"><strong>{{ total_usuarios }}</strong><span>Usuarios</span></div>
+    <div class="stat"><strong>{{ registros|length }}</strong><span>Registros</span></div>
+    <div class="stat"><strong>{{ info.titulo }}</strong><span>Módulo activo</span></div>
+  </div>
+
+  <form method="GET" class="crud-form" action="{{ url_for('panel_admin') }}">
+    <select name="modulo" onchange="this.form.submit()">
+      {% for key, value in tablas.items() %}
+      <option value="{{ key }}" {% if modulo == key %}selected{% endif %}>{{ value.titulo }}</option>
+      {% endfor %}
+    </select>
+  </form>
+
+  <div class="actions-row">
+    <a class="btn primary" href="{{ url_for('admin_agregar', modulo=modulo) }}">Agregar {{ info.titulo }}</a>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        {% for c in info.campos %}
+        <th>{{ c.replace('_', ' ')|title }}</th>
+        {% endfor %}
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in registros %}
+      <tr>
+        {% for c in info.campos %}
+        <td>{{ r[c] }}</td>
+        {% endfor %}
+        <td>
+          <a class="btn small" href="{{ url_for('admin_editar', modulo=modulo, id=r['id']) }}">Editar</a>
+          <form method="POST" action="{{ url_for('admin_eliminar', modulo=modulo, id=r['id']) }}" style="display:inline;">
+            <button class="btn danger small" onclick="return confirm('¿Eliminar registro?')">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

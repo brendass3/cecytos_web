@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Cecytos Web{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+<div class="flash-stack">
+  {% for category, message in messages %}
+    <div class="flash {{ category }}">{{ message }}</div>
+  {% endfor %}
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".flash").forEach(el => {
+    setTimeout(() => el.classList.add("hide"), 2500);
+  });
+});
+</script>
+{% endif %}
+{% endwith %}
+
+<header class="topbar">
+  <div class="brand">
+    <h1>Cecytos Web</h1>
+    <p>Gestión comunitaria de servicios, oficios, emprendimientos, salud y cultura</p>
+  </div>
+
+  <nav class="nav-actions">
+    <a href="{{ url_for('inicio') }}">Inicio</a>
+    {% if session.get("usuario") %}
+      <a href="{{ url_for('logout') }}">Salir sesión</a>
+      <a href="{{ url_for('volver') }}">Volver atrás</a>
+    {% endif %}
+  </nav>
+</header>
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

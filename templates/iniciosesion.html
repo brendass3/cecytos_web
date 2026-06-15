@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Usuario{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h2>Registro</h2>
+    <form method="POST" action="{{ url_for('registrar_usuario') }}">
+      <input type="text" name="nombre" placeholder="Nombre" required>
+      <input type="email" name="correo" placeholder="Correo" required>
+      <input type="password" name="contraseña" placeholder="Contraseña" required>
+      <button type="submit">Crear cuenta</button>
+    </form>
+  </div>
+
+  <div class="auth-card">
+    <h2>Iniciar sesión</h2>
+    <form method="POST" action="{{ url_for('login_usuario') }}">
+      <input type="email" name="correo" placeholder="Correo" required>
+      <input type="password" name="contraseña" placeholder="Contraseña" required>
+      <button type="submit">Entrar</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

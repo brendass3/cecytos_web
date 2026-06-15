@@ -1,0 +1,126 @@
+:root{
+  --bg:#071521;
+  --bg2:#0c2234;
+  --blue:#0f4c75;
+  --blue2:#1b6fa8;
+  --metal:#b7c3d0;
+  --line:#1d3b52;
+  --card:#0f1f2e;
+  --text:#eaf3fb;
+  --muted:#b9c9d6;
+  --success:#2ecc71;
+  --error:#e74c3c;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:linear-gradient(180deg,var(--bg),var(--bg2));
+  color:var(--text);
+}
+a{text-decoration:none;color:inherit}
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:18px 5%;
+  border-bottom:1px solid rgba(183,195,208,.18);
+  background:rgba(7,21,33,.78);
+  backdrop-filter:blur(10px);
+  position:sticky;top:0;z-index:20;
+}
+.brand h1{margin:0;color:var(--metal);letter-spacing:.5px}
+.brand p{margin:6px 0 0;color:var(--muted)}
+.nav-actions{display:flex;gap:12px;flex-wrap:wrap}
+.nav-actions a,.btn,.card,.auth-card button,.crud-form button{
+  border:1px solid rgba(183,195,208,.2);
+  background:linear-gradient(180deg,#12344e,#0b2235);
+  color:var(--text);
+  border-radius:14px;
+  padding:12px 16px;
+  transition:.2s ease;
+  box-shadow:0 10px 24px rgba(0,0,0,.18);
+}
+.nav-actions a:hover,.btn:hover,.card:hover,.auth-card button:hover,.crud-form button:hover{
+  transform:translateY(-2px);
+  border-color:rgba(183,195,208,.55);
+}
+main{padding:28px 5% 50px}
+.hero-box,.panel,.auth-card{
+  background:linear-gradient(180deg,rgba(15,31,46,.95),rgba(10,24,38,.95));
+  border:1px solid rgba(183,195,208,.12);
+  border-radius:24px;
+  box-shadow:0 18px 40px rgba(0,0,0,.28);
+}
+.hero{margin-bottom:24px}
+.hero-box{padding:32px}
+.badge{
+  display:inline-block;padding:8px 12px;border-radius:999px;
+  background:rgba(27,111,168,.2);color:#8fd3ff;border:1px solid rgba(143,211,255,.25);
+}
+.hero h2{margin:16px 0 10px;font-size:2.1rem}
+.hero p{color:var(--muted);line-height:1.6;max-width:800px}
+.hero-buttons,.actions-row,.cards-grid,.auth-wrap,.stats-grid{
+  display:grid;gap:16px
+}
+.hero-buttons,.actions-row{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:22px}
+.cards-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:18px}
+.card{
+  padding:20px;min-height:140px;display:block
+}
+.card h3{margin:0 0 8px;color:#8fd3ff}
+.card p{margin:0;color:var(--muted);line-height:1.5}
+.panel{padding:24px}
+.stats-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:16px 0 22px}
+.stat{
+  background:linear-gradient(180deg,#112a3e,#0d1f30);
+  border:1px solid rgba(183,195,208,.12);
+  border-radius:18px;
+  padding:18px;
+  text-align:center;
+}
+.stat strong{display:block;font-size:2rem;color:#8fd3ff}
+.stat span{color:var(--muted)}
+.crud-form{
+  display:grid;gap:12px;max-width:860px;margin:10px 0 20px;
+}
+.crud-form input,.crud-form select,.crud-form textarea{
+  width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(183,195,208,.18);
+  background:#071520;color:var(--text);outline:none
+}
+.crud-form textarea{min-height:110px;resize:vertical}
+table{
+  width:100%;
+  border-collapse:collapse;
+  overflow:hidden;
+  border-radius:18px;
+  background:rgba(8,20,31,.94);
+  margin-top:10px;
+}
+th,td{padding:12px 14px;border-bottom:1px solid rgba(183,195,208,.12);vertical-align:top}
+th{color:#8fd3ff;text-align:left;background:rgba(255,255,255,.03)}
+.small{padding:8px 12px;border-radius:10px;font-size:.92rem}
+.danger{background:linear-gradient(180deg,#8e1f1f,#5d1212)!important}
+.auth-wrap{
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+}
+.auth-wrap.single{grid-template-columns:minmax(280px,520px);justify-content:center}
+.auth-card{padding:24px}
+.auth-card h2{margin-top:0;color:#8fd3ff}
+.auth-card form{display:grid;gap:12px}
+.auth-card input,.auth-card textarea,.auth-card select{
+  padding:12px 14px;border-radius:12px;border:1px solid rgba(183,195,208,.18);
+  background:#071520;color:var(--text)
+}
+.flash-stack{
+  position:fixed;top:88px;right:18px;z-index:9999;display:grid;gap:10px;max-width:340px
+}
+.flash{
+  padding:14px 16px;border-radius:14px;color:#fff;box-shadow:0 16px 30px rgba(0,0,0,.24)
+}
+.flash.success{background:linear-gradient(180deg,#2b8f5e,#1f6b46)}
+.flash.error{background:linear-gradient(180deg,#a63b3b,#7a2323)}
+.flash.hide{opacity:0;transform:translateX(120%);transition:.6s ease}
+@media(max-width:700px){
+  .topbar{flex-direction:column;align-items:flex-start}
+  .flash-stack{left:5%;right:5%;top:auto;bottom:18px}
+}

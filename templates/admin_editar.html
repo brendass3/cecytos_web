@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Editar{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <h2>Editar {{ info.titulo }}</h2>
+  <form method="POST" class="crud-form">
+    {% for c in info.campos if c != 'id' %}
+      {% if c in ['descripcion', 'asunto'] %}
+      <textarea name="{{ c }}">{{ registro[c] }}</textarea>
+      {% else %}
+      <input type="text" name="{{ c }}" value="{{ registro[c] }}">
+      {% endif %}
+    {% endfor %}
+    <button type="submit">Actualizar</button>
+  </form>
+</section>
+{% endblock %}

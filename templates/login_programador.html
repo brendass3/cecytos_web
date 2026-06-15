@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Programador{% endblock %}
+
+{% block content %}
+<div class="auth-wrap single">
+  <div class="auth-card">
+    <h2>Inicio de sesión programador</h2>
+    <form method="POST" action="{{ url_for('login_programador_post') }}">
+      <input type="email" name="correo" placeholder="Correo" required>
+      <input type="password" name="contraseña" placeholder="Contraseña" required>
+      <button type="submit">Entrar</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Programador{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <h2>Panel de programador</h2>
+  <div class="cards-grid">
+    <a class="card" href="{{ url_for('programador_rutas') }}"><h3>Rutas</h3><p>Ver endpoints del sistema.</p></a>
+    <a class="card" href="{{ url_for('programador_bd') }}"><h3>Base de datos</h3><p>Revisar tablas y conexión.</p></a>
+  </div>
+</section>
+{% endblock %}

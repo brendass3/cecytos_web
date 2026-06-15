@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Solicitudes{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <h2>Mis solicitudes</h2>
+
+  <form method="POST" class="crud-form">
+    <input type="text" name="tema" placeholder="Tema" required>
+    <textarea name="mensaje" placeholder="Escribe tu solicitud" required></textarea>
+    <button type="submit">Enviar</button>
+  </form>
+
+  <table>
+    <thead><tr><th>ID</th><th>Tema</th><th>Mensaje</th><th>Estado</th></tr></thead>
+    <tbody>
+      {% for d in datos %}
+      <tr>
+        <td>{{ d.id }}</td>
+        <td>{{ d.tema }}</td>
+        <td>{{ d.mensaje }}</td>
+        <td>{{ d.estado }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

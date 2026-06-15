@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Panel usuario{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <h2>Bienvenido, {{ usuario }}</h2>
+
+  <div class="stats-grid">
+    <div class="stat"><strong>{{ favoritos }}</strong><span>Favoritos guardados</span></div>
+    <div class="stat"><strong>{{ solicitudes }}</strong><span>Solicitudes enviadas</span></div>
+    <div class="stat"><strong>5</strong><span>Módulos disponibles</span></div>
+  </div>
+
+  <div class="actions-row">
+    <a class="btn primary" href="{{ url_for('usuario_buscar') }}">Buscar módulos</a>
+    <a class="btn primary" href="{{ url_for('usuario_favoritos') }}">Ver favoritos</a>
+    <a class="btn primary" href="{{ url_for('usuario_solicitudes') }}">Mis solicitudes</a>
+  </div>
+
+  <div class="cards-grid">
+    <a class="card" href="{{ url_for('usuario_buscar') }}"><h3>Buscar información</h3><p>Encuentra registros por palabra clave.</p></a>
+    <a class="card" href="{{ url_for('usuario_solicitudes') }}"><h3>Enviar solicitud</h3><p>Reporta una necesidad o comentario.</p></a>
+    <a class="card" href="{{ url_for('usuario_favoritos') }}"><h3>Favoritos</h3><p>Guarda lo que más te interesa.</p></a>
+    <a class="card" href="{{ url_for('inicio') }}"><h3>Explorar inicio</h3><p>Regresa a las secciones principales.</p></a>
+    <a class="card" href="{{ url_for('logout') }}"><h3>Cerrar sesión</h3><p>Termina tu acceso de forma segura.</p></a>
+  </div>
+</section>
+{% endblock %}

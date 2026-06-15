@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Favoritos{% endblock %}
+
+{% block content %}
+<section class="panel">
+  <h2>Mis favoritos</h2>
+  <table>
+    <thead><tr><th>ID</th><th>Módulo</th><th>Registro</th></tr></thead>
+    <tbody>
+      {% for d in datos %}
+      <tr><td>{{ d.id }}</td><td>{{ d.modulo }}</td><td>{{ d.registro_id }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

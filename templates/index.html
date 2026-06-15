@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-box">
+    <span class="badge">Plataforma comunitaria</span>
+    <h2>Gestión local con estilo moderno</h2>
+    <p>Consulta, organiza y administra información útil para la comunidad desde un solo lugar.</p>
+    <div class="hero-buttons">
+      <a class="btn primary" href="{{ url_for('sesion_usuario') }}">Usuario</a>
+      <a class="btn primary" href="{{ url_for('sesion_admin') }}">Administrador</a>
+      <a class="btn primary" href="{{ url_for('sesion_programador') }}">Programador</a>
+    </div>
+  </div>
+</section>
+
+<section class="cards-grid">
+  <a class="card" href="{{ url_for('sesion_usuario') }}"><h3>Acceso seguro</h3><p>Inicia sesión según tu rol.</p></a>
+  <a class="card" href="{{ url_for('sesion_usuario') }}"><h3>Información útil</h3><p>Servicios, cultura, salud y más.</p></a>
+  <a class="card" href="{{ url_for('sesion_usuario') }}"><h3>Interacción</h3><p>Favoritos, búsquedas y solicitudes.</p></a>
+</section>
+{% endblock %}
